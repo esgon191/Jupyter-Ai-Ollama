@@ -3,6 +3,9 @@ FROM python:3.14.3-slim
 
 # ── Create non-root user ───────────────────────────────────────────────────────
 RUN useradd --create-home --shell /bin/bash jupyter
+
+# ── Switch to non-root user ────────────────────────────────────────────────────
+USER jupyter
 WORKDIR /home/jupyter
 
 # ── System dependencies ────────────────────────────────────────────────────────
@@ -24,9 +27,6 @@ RUN pip install --no-cache-dir --upgrade pip && \
         jupyter-ai>=2.0 \
         anthropic \
         ipywidgets
-
-# ── Switch to non-root user ────────────────────────────────────────────────────
-USER jupyter
 
 # ── Jupyter configuration ──────────────────────────────────────────────────────
 RUN mkdir -p /home/jupyter/.jupyter && \
